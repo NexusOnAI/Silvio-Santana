@@ -46,7 +46,9 @@ const pilula = {
   whiteSpace: 'nowrap',
   color: alpha(cores.tinta, 0.72),
   transition: `background-color .3s ${easeOut}, color .3s ${easeOut}`,
-  '&:hover, &.ativo': { bgcolor: cores.bronzeClaro, color: cores.tinta },
+  '&:hover': { bgcolor: cores.bronzeClaro, color: cores.tinta },
+  // Item ativo: mesma cor do botão "Analisar meu caso"
+  '&.ativo': { bgcolor: cores.dourado, color: cores.sobreDourado },
 } as const
 
 // Seções da página inicial (id → item do menu), na ordem em que aparecem.
@@ -194,7 +196,7 @@ export function Header() {
           </Box>
 
           <WhatsButton origem="cabecalho" size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' }, ml: { sm: 'auto', lg: 0 } }}>
-            Fale conosco
+            Analisar meu caso
           </WhatsButton>
 
           <IconButton
