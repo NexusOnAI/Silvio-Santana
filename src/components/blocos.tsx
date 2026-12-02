@@ -286,7 +286,15 @@ export function CtaFinal({
             objectFit: 'cover',
             objectPosition: 'center top',
             justifySelf: { xs: 'center', lg: 'end' },
-            maskImage: 'linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 20%, #000 80%, transparent)',
+            // Degradê que funde a foto com o fundo. No celular e tablet também suaviza o topo
+            // e o fim da foto fica mais suave, para não aparecer a borda reta da imagem.
+            maskImage: {
+              // Celular/tablet: degradê redondo, como a foto do topo da página inicial, mas mais aberto
+              // para não cobrir o Silvio (o rosto e o tronco ficam 100% visíveis)
+              // As laterais também somem por completo (terceira camada, da esquerda para a direita)
+              xs: 'radial-gradient(ellipse 54% 64% at 50% 46%, #000 56%, rgb(0 0 0 / .6) 76%, transparent 97%), linear-gradient(to bottom, transparent 0%, #000 9%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%)',
+              lg: 'linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 20%, #000 80%, transparent)',
+            },
             maskComposite: 'intersect',
             WebkitMaskComposite: 'source-in',
           }}
@@ -297,12 +305,15 @@ export function CtaFinal({
 }
 
 // ---------- Faixa escura com imagem de fundo (estátua da Justiça, como na landing page) ----------
-export function FaixaFundo({ children, imagem = '/videos/entenda-poster.jpg', id }: { children: ReactNode; imagem?: string; id?: string }) {
+// Foto em alta resolução (quadro do vídeo original): 1600 px no celular e notebook, 2560 px em telas grandes e retina
+export function FaixaFundo({ children, id }: { children: ReactNode; id?: string }) {
   return (
     <Box component="section" id={id} sx={{ position: 'relative', isolation: 'isolate', overflow: 'hidden', bgcolor: cores.tinta, color: cores.marfim }}>
       <Box
         component="img"
-        src={imagem}
+        src="/images/fundo-justica-1600.webp"
+        srcSet="/images/fundo-justica-1600.webp 1600w, /images/fundo-justica-2560.webp 2560w"
+        sizes="100vw"
         alt=""
         aria-hidden
         loading="lazy"

@@ -11,7 +11,7 @@ import Collapse from '@mui/material/Collapse'
 import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 import { Icon, type IconName } from '../components/Icon'
-import { Eyebrow, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton, useNaTela } from '../components/ui'
+import { Eyebrow, fotoCard, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton, useNaTela } from '../components/ui'
 import { ArtigoCard, Citacao, CtaFinal, FaixaFundo, Faq, PageHero, Passos } from '../components/blocos'
 import { areaPorSlug, caminhoArea } from '../content/areas'
 import { artigos } from '../content/artigos'
@@ -280,7 +280,7 @@ function Abertura() {
             <Box aria-hidden sx={{ position: 'absolute', top: { xs: 16, md: 24 }, left: { xs: 16, md: 24 }, right: 0, bottom: 0, border: `1px solid ${cores.bronze}` }} />
             <Box
               component="img"
-              src="/images/cards/acidente.webp"
+              {...fotoCard("acidente", "(min-width: 1200px) 520px, 100vw")}
               alt=""
               loading="lazy"
               sx={{ position: 'relative', display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', filter: 'saturate(.65) sepia(.1)' }}

@@ -124,7 +124,8 @@ theme = createTheme(theme, {
       styleOverrides: {
         body: { overflowX: 'hidden' },
         // Barra de rolagem oculta (a rolagem continua funcionando)
-        html: { scrollBehavior: 'smooth', scrollPaddingTop: '6rem', WebkitTextSizeAdjust: '100%', scrollbarWidth: 'none' },
+        // touchAction: só rolagem (sem zoom de pinça nem de toque duplo, que empurravam a página para o lado)
+        html: { scrollBehavior: 'smooth', scrollPaddingTop: '6rem', WebkitTextSizeAdjust: '100%', scrollbarWidth: 'none', touchAction: 'pan-x pan-y' },
         '::-webkit-scrollbar': { display: 'none' },
         '::selection': { background: cores.bronzeClaro, color: cores.tinta },
         ':focus-visible': { outline: `2px solid ${cores.bronze}`, outlineOffset: 3 },

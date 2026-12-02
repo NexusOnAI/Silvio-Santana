@@ -45,6 +45,15 @@ export function WhatsButton({
   )
 }
 
+// ---------- Foto dos cards em duas resoluções ----------
+// O navegador escolhe: 800 px no celular e 1600 px em telas grandes ou de alta densidade (retina).
+// "sizes" informa a largura com que a foto aparece na tela.
+export const fotoCard = (nome: string, sizes: string) => ({
+  src: `/images/cards/${nome}.webp`,
+  srcSet: `/images/cards/${nome}-800.webp 800w, /images/cards/${nome}.webp 1600w`,
+  sizes,
+})
+
 // ---------- Rótulo pequeno acima dos títulos ----------
 // centro: true = sempre centralizado; 'celular' = centralizado só no celular
 export function Eyebrow({ children, claro, centro }: { children: ReactNode; claro?: boolean; centro?: boolean | 'celular' }) {

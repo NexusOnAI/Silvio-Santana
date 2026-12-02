@@ -9,7 +9,7 @@ import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import { alpha, keyframes } from '@mui/material/styles'
 import { Icon, type IconName } from '../components/Icon'
-import { Eyebrow, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton } from '../components/ui'
+import { Eyebrow, fotoCard, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton } from '../components/ui'
 import { AreaCard, ArtigoCard, Citacao, CtaFinal, FaixaFundo, Faq, LinkSeta, Passos } from '../components/blocos'
 import { VideoSilvio } from '../components/VideoSilvio'
 import { areaPorSlug, areasDoGrupo, caminhoArea, GRUPOS } from '../content/areas'
@@ -259,7 +259,7 @@ function Areas() {
         >
           <Box
             component="img"
-            src="/images/cards/mobilidade.webp"
+            {...fotoCard("mobilidade", "(min-width: 900px) 50vw, 100vw")}
             alt=""
             loading="lazy"
             sx={{ width: '100%', height: { xs: 240, md: '100%' }, minHeight: { md: 420 }, objectFit: 'cover', filter: 'saturate(.55) sepia(.1)' }}

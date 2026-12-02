@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
+import Collapse from '@mui/material/Collapse'
 import Container from '@mui/material/Container'
 import Drawer from '@mui/material/Drawer'
 import IconButton from '@mui/material/IconButton'
@@ -18,7 +19,7 @@ import { Logo } from './Logo'
 import { WhatsButton } from './ui'
 import { areaPorSlug, areasDoGrupo, caminhoArea, GRUPOS, type Grupo } from '../content/areas'
 import { cores, easeOut, fontes } from '../theme'
-import { OAB } from '../config'
+import { INSTAGRAM, OAB, TELEFONE_TEXTO, WHATSAPP_NUMBER } from '../config'
 
 type Item = { rotulo: string; href?: string; grupo?: Grupo }
 
@@ -232,7 +233,7 @@ export function Header() {
         </Box>
       </Box>
 
-      <MenuMobile aberto={mobile} fechar={() => setMobile(false)} />
+      <MenuMobile aberto={mobile} fechar={() => setMobile(false)} ativo={ativo} pathname={pathname} />
     </>
   )
 }
@@ -273,60 +274,147 @@ function PainelAreas({ grupo }: { grupo: Grupo }) {
   )
 }
 
-function MenuMobile({ aberto, fechar }: { aberto: boolean; fechar: () => void }) {
-  const linkSimples = (item: Item) => (
-    <ButtonBase
-      key={item.rotulo}
-      href={item.href!}
-      onClick={fechar}
-      sx={{ width: '100%', justifyContent: 'space-between', py: 1.75, borderTop: `1px solid ${cores.linha}`, fontFamily: fontes.titulo, fontSize: '1.45rem', textAlign: 'left' }}
-    >
-      {item.rotulo}
-      <Icon name="east" sx={{ fontSize: 18, color: alpha(cores.tinta, 0.35) }} />
-    </ButtonBase>
-  )
+// Menu do celular: links principais grandes, INSS e Servidor Público em sanfona (abre sozinha a do grupo
+// da página atual), item ativo em dourado e o botão do WhatsApp fixo no rodapé, sempre à vista.
+function MenuMobile({ aberto, fechar, ativo, pathname }: { aberto: boolean; fechar: () => void; ativo: string | null; pathname: string }) {
+  const grupoAtual = pathname.startsWith('/areas/') ? (areaPorSlug(pathname.split('/')[2])?.grupo ?? null) : null
+  const [expandido, setExpandido] = useState<Grupo | null>(grupoAtual)
+  useEffect(() => {
+    if (aberto) setExpandido(grupoAtual)
+  }, [aberto, grupoAtual])
+
+  // Entrada em cascata dos itens ao abrir
+  const entrada = (i: number) => ({
+    opacity: aberto ? 1 : 0,
+    transform: aberto ? 'none' : 'translateX(16px)',
+    transition: `opacity .5s ${easeOut} ${0.08 + i * 0.04}s, transform .5s ${easeOut} ${0.08 + i * 0.04}s`,
+  })
+  const linha = {
+    width: '100%',
+    justifyContent: 'space-between',
+    gap: 2,
+    minHeight: 60,
+    fontFamily: fontes.titulo,
+    fontSize: '1.6rem',
+    lineHeight: 1.1,
+    textAlign: 'left',
+    color: cores.tinta,
+    '&.ativo': { color: cores.dourado },
+  } as const
 
   return (
     <Drawer
       anchor="right"
       open={aberto}
       onClose={fechar}
-      slotProps={{ paper: { sx: { width: '100%', maxWidth: 520, bgcolor: '#fff', color: cores.tinta, borderRadius: 0 } } }}
+      slotProps={{
+        paper: { sx: { width: '100%', maxWidth: 480, bgcolor: '#fff', color: cores.tinta, borderRadius: 0, display: 'flex', flexDirection: 'column' } },
+        backdrop: { sx: { bgcolor: alpha(cores.tinta, 0.55), backdropFilter: 'blur(3px)' } },
+      }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 2.5, height: 68, borderBottom: `1px solid ${cores.linha}` }}>
+      {/* Topo: mesma altura do cabeçalho do site (com espaço para o entalhe do iPhone) */}
+      <Box
+        sx={{
+          flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          px: 2.5,
+          pt: 'env(safe-area-inset-top)',
+          height: 'calc(68px + env(safe-area-inset-top))',
+          borderBottom: `1px solid ${cores.linha}`,
+        }}
+      >
         <Logo claro={false} onClick={fechar} />
         <IconButton aria-label="Fechar menu" onClick={fechar} sx={{ color: cores.tinta, width: 44, height: 44, border: `1px solid ${cores.linha}` }}>
           <Icon name="close" />
         </IconButton>
       </Box>
 
-      <Box component="nav" aria-label="Menu" sx={{ px: 2.5, pt: 2, pb: 5, overflowY: 'auto' }}>
-        {MENU.map((item) =>
-          item.grupo ? (
-            <Box key={item.rotulo} sx={{ py: 2, borderTop: `1px solid ${cores.linha}` }}>
-              <Typography variant="eyebrow" component="p" sx={{ color: cores.bronzeEscuro, pb: 1 }}>
+      {/* Links (rolam se não couberem na tela) */}
+      <Box component="nav" aria-label="Menu" sx={{ flex: 1, overflowY: 'auto', px: 2.5, py: 1 }}>
+        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          {MENU.map((item, i) => {
+            const eAtivo = ativo === item.rotulo
+            const rotulo = (
+              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: eAtivo ? 1.5 : 0, transition: `gap .4s ${easeOut}` }}>
+                {/* Traço dourado no item da página atual */}
+                <Box component="span" sx={{ width: eAtivo ? 18 : 0, height: '2px', bgcolor: cores.dourado, transition: `width .4s ${easeOut}` }} />
                 {item.rotulo}
-              </Typography>
-              {areasDoGrupo(item.grupo).map((a) => (
-                <ButtonBase
-                  key={a.slug}
-                  href={caminhoArea(a)}
-                  onClick={fechar}
-                  sx={{ width: '100%', justifyContent: 'flex-start', py: 0.9, fontSize: '0.98rem', color: alpha(cores.tinta, 0.8), textAlign: 'left' }}
-                >
-                  {a.tituloCurto}
-                </ButtonBase>
-              ))}
-            </Box>
-          ) : (
-            linkSimples(item)
-          )
-        )}
+              </Box>
+            )
+            return (
+              <Box component="li" key={item.rotulo} sx={{ ...entrada(i), borderBottom: `1px solid ${cores.linha}` }}>
+                {item.grupo ? (
+                  <>
+                    <ButtonBase
+                      aria-expanded={expandido === item.grupo}
+                      onClick={() => setExpandido((g) => (g === item.grupo ? null : item.grupo!))}
+                      className={eAtivo ? 'ativo' : undefined}
+                      sx={linha}
+                    >
+                      {rotulo}
+                      <Icon
+                        name="add"
+                        sx={{ fontSize: 22, color: cores.bronzeEscuro, transition: `rotate .4s ${easeOut}`, rotate: expandido === item.grupo ? '45deg' : '0deg' }}
+                      />
+                    </ButtonBase>
+                    <Collapse in={expandido === item.grupo} timeout={350}>
+                      <Box sx={{ mb: 2, ml: 0.25, pl: 1.5, borderLeft: `1px solid ${alpha(cores.bronze, 0.45)}` }}>
+                        {areasDoGrupo(item.grupo).map((a) => {
+                          const atual = pathname === caminhoArea(a)
+                          return (
+                            <ButtonBase
+                              key={a.slug}
+                              href={caminhoArea(a)}
+                              onClick={fechar}
+                              aria-current={atual ? 'page' : undefined}
+                              sx={{
+                                width: '100%',
+                                justifyContent: 'flex-start',
+                                py: 1,
+                                pl: 1,
+                                fontSize: '1rem',
+                                fontWeight: atual ? 700 : 500,
+                                textAlign: 'left',
+                                color: atual ? cores.dourado : alpha(cores.tinta, 0.75),
+                              }}
+                            >
+                              {a.tituloCurto}
+                            </ButtonBase>
+                          )
+                        })}
+                      </Box>
+                    </Collapse>
+                  </>
+                ) : (
+                  <ButtonBase href={item.href!} onClick={fechar} className={eAtivo ? 'ativo' : undefined} sx={linha}>
+                    {rotulo}
+                    <Icon name="east" sx={{ fontSize: 18, color: alpha(cores.tinta, 0.3) }} />
+                  </ButtonBase>
+                )}
+              </Box>
+            )
+          })}
+        </Box>
+      </Box>
 
-        <WhatsButton origem="menu-celular" fullWidth size="large" sx={{ mt: 4 }}>
+      {/* Rodapé fixo: WhatsApp e contatos */}
+      <Box sx={{ flexShrink: 0, px: 2.5, pt: 2.5, pb: 'calc(20px + env(safe-area-inset-bottom))', bgcolor: cores.areiaClara, borderTop: `1px solid ${cores.linha}` }}>
+        <WhatsButton origem="menu-celular" fullWidth size="large">
           Analisar meu caso
         </WhatsButton>
-        <Typography sx={{ mt: 2, fontSize: '0.8rem', color: 'text.secondary' }}>Silvio Santana · Advogado · {OAB}</Typography>
+        <Box sx={{ mt: 2, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1, fontSize: '0.82rem', color: 'text.secondary' }}>
+          <ButtonBase href={`tel:+${WHATSAPP_NUMBER}`} sx={{ gap: 0.75, fontSize: 'inherit' }}>
+            <Icon name="call" sx={{ fontSize: 16, color: cores.bronzeEscuro }} />
+            {TELEFONE_TEXTO}
+          </ButtonBase>
+          <ButtonBase href={INSTAGRAM.url} target="_blank" rel="noopener" sx={{ gap: 0.75, fontSize: 'inherit' }}>
+            <Icon name="public" sx={{ fontSize: 16, color: cores.bronzeEscuro }} />
+            {INSTAGRAM.usuario}
+          </ButtonBase>
+        </Box>
+        <Typography sx={{ mt: 1.25, fontSize: '0.74rem', color: alpha(cores.tinta, 0.45) }}>Silvio Santana · Advogado · {OAB}</Typography>
       </Box>
     </Drawer>
   )

@@ -11,7 +11,7 @@ import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 import { Icon, type IconName } from '../components/Icon'
-import { Eyebrow, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton, useNaTela } from '../components/ui'
+import { Eyebrow, fotoCard, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton, useNaTela } from '../components/ui'
 import { ArtigoCard, CtaFinal, Faq, PageHero, Passos } from '../components/blocos'
 import { VideoSilvio } from '../components/VideoSilvio'
 import { areaPorSlug } from '../content/areas'
@@ -362,7 +362,7 @@ function Situacoes() {
                 >
                   <Box
                     component="img"
-                    src={`/images/cards/${s.foto}.webp`}
+                    {...fotoCard(s.foto, "(min-width: 600px) 300px, 72vw")}
                     alt=""
                     loading="lazy"
                     sx={{ position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(.65) sepia(.12)', transform: 'scale(1.02)', transition: `transform 1.2s ${easeOut}` }}
@@ -400,7 +400,7 @@ function Situacoes() {
                 '@keyframes fadeUp': { from: { opacity: 0, transform: 'translateY(12px)' } },
               }}
             >
-              <Box component="img" src={`/images/cards/${atual.foto}.webp`} alt="" sx={{ width: '100%', height: { xs: 200, md: '100%' }, objectFit: 'cover', filter: 'saturate(.7) sepia(.1)' }} />
+              <Box component="img" {...fotoCard(atual.foto, "(min-width: 900px) 480px, 100vw")} alt="" sx={{ width: '100%', height: { xs: 200, md: '100%' }, objectFit: 'cover', filter: 'saturate(.7) sepia(.1)' }} />
               <Box sx={{ p: { xs: 3, md: 5 } }}>
                 <Eyebrow claro>Sobre a sua situação</Eyebrow>
                 <Typography variant="h3" component="h3" sx={{ mt: 1.5, color: cores.marfim }}>
@@ -462,7 +462,7 @@ function PontoImportante() {
         loop
         playsInline
         preload="metadata"
-        poster="/videos/entenda-poster.jpg"
+        poster="/images/fundo-justica-1600.webp"
         aria-hidden
         sx={{ position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover' }}
       >

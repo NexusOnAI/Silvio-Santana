@@ -71,11 +71,16 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 export function headHtml(meta: Meta) {
   const url = SITE_URL + meta.caminho
   const imagem = SITE_URL + (meta.imagem ?? '/images/og-image.jpg')
+  // Organizado em blocos comentados, para o código-fonte ficar legível (Ctrl+U no navegador)
   const linhas = [
+    '',
+    '<!-- ============ SEO: título, descrição e endereço oficial da página ============ -->',
     `<title>${esc(meta.titulo)}</title>`,
     `<meta name="description" content="${esc(meta.descricao)}" />`,
     `<meta name="robots" content="${meta.robots ?? ROBOTS_PADRAO}" />`,
     `<link rel="canonical" href="${url}" />`,
+    '',
+    '<!-- ============ Compartilhamento: WhatsApp, Facebook, LinkedIn e X ============ -->',
     `<meta property="og:type" content="${meta.tipo ?? 'website'}" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:site_name" content="Silvio Santana · Advogado" />`,
@@ -93,8 +98,15 @@ export function headHtml(meta: Meta) {
   ]
   if (meta.publicado) linhas.push(`<meta property="article:published_time" content="${meta.publicado}" />`)
   if (meta.modificado) linhas.push(`<meta property="article:modified_time" content="${meta.modificado}" />`)
-  for (const dado of meta.jsonLd ?? [])
-    linhas.push(`<script type="application/ld+json" data-seo>${JSON.stringify(dado).replace(/</g, '\\u003c')}</script>`)
+  if (meta.jsonLd?.length) {
+    linhas.push('', '<!-- ============ Dados estruturados para o Google (schema.org) ============ -->')
+    for (const dado of meta.jsonLd) {
+      // JSON indentado, alinhado com o resto do <head>
+      const json = JSON.stringify(dado, null, 2).replace(/</g, '\\u003c').replace(/\n/g, '\n    ')
+      linhas.push(`<script type="application/ld+json" data-seo>\n    ${json}\n    </script>`)
+    }
+  }
+  linhas.push('')
   return linhas.join('\n    ')
 }
 

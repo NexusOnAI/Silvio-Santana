@@ -21,14 +21,22 @@ const fotos = [
   ['silvio-hero.jpg', 'silvio-hero-1200.webp', 1200],
   ['silvio-sobre.jpg', 'silvio-sobre.webp', 1400],
   ['silvio-cta.jpg', 'silvio-cta.webp', 1400],
-  ...['coluna', 'visao', 'audicao', 'mobilidade', 'acidente', 'mental', 'outra'].map((n) => [`cards/${n}.jpg`, `cards/${n}.webp`, 1200]),
+  // Cards no tamanho original (1600 px), para ficarem nítidos em telas de alta densidade
+  ...['coluna', 'visao', 'audicao', 'mobilidade', 'acidente', 'mental', 'outra'].flatMap((n) => [
+    [`cards/${n}.jpg`, `cards/${n}.webp`, 1600],
+    [`cards/${n}.jpg`, `cards/${n}-800.webp`, 800],
+  ]),
+  // Fundo da estátua da Justiça (quadro do vídeo original, 2732 px): versão para celular/notebook e para telas grandes
+  ['fundo-justica.jpg', 'fundo-justica-1600.webp', 1600],
+  ['fundo-justica.jpg', 'fundo-justica-2560.webp', 2560],
 ]
 for (const [entrada, saida, largura] of fotos) {
   const arquivo = join(destino, saida)
   await sharp(join(origem, entrada))
     .resize({ width: largura, withoutEnlargement: true, kernel: 'lanczos3' })
     .sharpen({ sigma: 0.5 })
-    .webp({ quality: 88, smartSubsample: true, effort: 6 })
+    // Qualidade alta: diferença de compressão praticamente invisível
+    .webp({ quality: 94, smartSubsample: true, effort: 6 })
     .toFile(arquivo)
   console.log(`${saida.padEnd(28)} ${kb(arquivo)}`)
 }
