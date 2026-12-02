@@ -263,7 +263,7 @@ export function CtaFinal({
                 Conversar com a equipe
               </WhatsButton>
               <Typography sx={{ fontSize: '0.78rem', color: alpha(cores.marfim, 0.5), display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Icon name="lock" sx={{ fontSize: 16 }} /> Sigilo profissional e LGPD
+                <Icon name="lock" sx={{ fontSize: 16 }} /> Sigilo profissional
               </Typography>
             </Box>
           </Reveal>
@@ -277,9 +277,13 @@ export function CtaFinal({
           loading="lazy"
           sx={{
             display: { xs: 'none', lg: 'block' },
+            // Ocupa toda a altura da seção, colada no topo (sem faixa vazia acima da foto)
             width: '100%',
             maxWidth: 400,
-            height: 'auto',
+            height: '100%',
+            alignSelf: 'stretch',
+            objectFit: 'cover',
+            objectPosition: 'center top',
             justifySelf: 'end',
             maskImage: 'linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 20%, #000 80%, transparent)',
             maskComposite: 'intersect',
@@ -291,11 +295,55 @@ export function CtaFinal({
   )
 }
 
+// ---------- Faixa escura com imagem de fundo (estátua da Justiça, como na landing page) ----------
+export function FaixaFundo({ children, imagem = '/videos/entenda-poster.jpg', id }: { children: ReactNode; imagem?: string; id?: string }) {
+  return (
+    <Box component="section" id={id} sx={{ position: 'relative', isolation: 'isolate', overflow: 'hidden', bgcolor: cores.tinta, color: cores.marfim }}>
+      <Box
+        component="img"
+        src={imagem}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        sx={{ position: 'absolute', inset: 0, zIndex: -2, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '40% center', filter: 'grayscale(.35)' }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: -1,
+          background: `linear-gradient(90deg, ${alpha(cores.tinta, 0.9)} 0%, ${alpha(cores.tinta, 0.78)} 55%, ${alpha(cores.tinta, 0.7)} 100%)`,
+        }}
+      />
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, md: 4 }, py: { xs: 9, md: 14 } }}>
+        {children}
+      </Container>
+    </Box>
+  )
+}
+
+// Citação centralizada entre linhas bronze (usada dentro da FaixaFundo)
+export function Citacao({ children, autor }: { children: ReactNode; autor?: string }) {
+  return (
+    <Reveal sx={{ mx: 'auto', maxWidth: 860, py: { xs: 5, md: 7 }, borderBlock: `1px solid ${alpha(cores.bronze, 0.4)}`, textAlign: 'center' }}>
+      <Icon name="format_quote" sx={{ fontSize: 44, color: cores.bronzeClaro }} />
+      <Typography component="blockquote" sx={{ m: 0, mt: 1, fontFamily: fontes.titulo, fontStyle: 'italic', fontSize: { xs: '1.5rem', md: '2.1rem' }, lineHeight: 1.3 }}>
+        {children}
+      </Typography>
+      {autor && (
+        <Typography variant="eyebrow" component="p" sx={{ mt: 3, color: cores.bronzeClaro }}>
+          {autor}
+        </Typography>
+      )}
+    </Reveal>
+  )
+}
+
 // ---------- Autor (artigos) ----------
 export function CaixaAutor() {
   return (
     <Box sx={{ display: 'flex', gap: 2.5, alignItems: 'center', py: 3, borderTop: `1px solid ${cores.linha}`, borderBottom: `1px solid ${cores.linha}` }}>
-      <Box component="img" src="/images/silvio-sobre.webp" alt="" width={64} height={64} loading="lazy" sx={{ width: 64, height: 64, objectFit: 'cover', objectPosition: 'top' }} />
+      <Box component="img" src="/images/silvio-sobre.webp" alt="" width={64} height={64} loading="lazy" sx={{ width: 64, height: 64, objectFit: 'cover', objectPosition: 'top', borderRadius: '50%' }} />
       <Box>
         <Typography sx={{ fontFamily: fontes.titulo, fontSize: '1.35rem', lineHeight: 1.2 }}>Silvio Santana</Typography>
         <Typography sx={{ fontSize: '0.84rem', color: 'text.secondary' }}>Advogado · {OAB} · Direito Previdenciário e Servidor Público</Typography>

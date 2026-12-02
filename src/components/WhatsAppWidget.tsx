@@ -192,7 +192,7 @@ export function WhatsAppWidget() {
           </Box>
           <Box sx={{ alignSelf: 'center', mb: 1.25, px: 1.5, py: 0.75, maxWidth: '92%', borderRadius: '8px', bgcolor: '#fdf4c5', fontSize: '0.7rem', lineHeight: 1.45, color: '#54656f', textAlign: 'center', display: 'flex', gap: 0.75, alignItems: 'flex-start' }}>
             <Icon name="lock" sx={{ fontSize: 13, mt: '2px' }} />
-            Conversa protegida pelo sigilo profissional e pela LGPD.
+            Conversa protegida pelo sigilo profissional.
           </Box>
 
           {mostradas.map((m, i) => (

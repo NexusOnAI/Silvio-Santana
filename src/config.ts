@@ -19,3 +19,7 @@ export const SITE_URL: string = (import.meta.env.VITE_SITE_URL ?? '').replace(/\
 // Saudação que abre todas as mensagens prontas do WhatsApp
 export const SAUDACAO = 'Olá, Dr. Silvio! Vim pelo site.'
 export const MENSAGEM_PADRAO = 'Gostaria de uma análise do meu caso.'
+
+// Texto padrão sobre o atendimento inicial (OAB: não mencionar gratuidade nem prometer resultado)
+export const ATENDIMENTO_INICIAL =
+  'O atendimento inicial tem como objetivo conhecer sua situação e identificar a documentação necessária para uma avaliação previdenciária individualizada.'

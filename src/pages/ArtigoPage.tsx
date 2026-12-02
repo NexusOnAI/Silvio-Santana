@@ -10,7 +10,7 @@ import { artigos } from '../content/artigos'
 import { areaPorSlug, caminhoArea } from '../content/areas'
 import { cores, fontes } from '../theme'
 import { SITE_URL } from '../config'
-import { useSeo, ldTrilha, ids } from '../lib/seo'
+import { useSeo, ldTrilha, ids, tituloPagina } from '../lib/seo'
 import { NaoEncontrada } from './NaoEncontrada'
 import Button from '@mui/material/Button'
 import { Icon } from '../components/Icon'
@@ -29,7 +29,7 @@ function Conteudo({ slug }: { slug: string }) {
   const outros = artigos.filter((x) => x.slug !== a.slug).slice(0, 3)
 
   useSeo({
-    titulo: `${a.tituloSeo ?? a.titulo} | Silvio Santana`,
+    titulo: tituloPagina(a.tituloSeo ?? a.titulo),
     descricao: a.resumo,
     caminho,
     tipo: 'article',
@@ -54,7 +54,7 @@ function Conteudo({ slug }: { slug: string }) {
       },
       ldTrilha([
         { nome: 'Início', caminho: '/' },
-        { nome: 'Artigos', caminho: '/artigos' },
+        { nome: 'Blog', caminho: '/artigos' },
         { nome: a.titulo, caminho },
       ]),
     ],
@@ -63,12 +63,12 @@ function Conteudo({ slug }: { slug: string }) {
   return (
     <>
       <PageHero
-        trilha={[{ rotulo: 'Início', href: '/' }, { rotulo: 'Artigos', href: '/artigos' }, { rotulo: a.tag }]}
+        trilha={[{ rotulo: 'Início', href: '/' }, { rotulo: 'Blog', href: '/artigos' }, { rotulo: a.tag }]}
         eyebrow={`${a.tag} · ${a.dataTexto}`}
         titulo={a.titulo}
       >
         <Box sx={{ mt: 4, display: 'flex', alignItems: 'center', gap: 1.5, color: alpha(cores.marfim, 0.75), fontSize: '0.9rem' }}>
-          <Box component="img" src="/images/silvio-sobre.webp" alt="" width={44} height={44} sx={{ width: 44, height: 44, objectFit: 'cover', objectPosition: 'top' }} />
+          <Box component="img" src="/images/silvio-sobre.webp" alt="" width={44} height={44} sx={{ width: 44, height: 44, objectFit: 'cover', objectPosition: 'top', borderRadius: '50%' }} />
           <span>
             Por <strong style={{ color: cores.marfim }}>Silvio Santana</strong> · Advogado
           </span>

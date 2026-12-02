@@ -14,11 +14,12 @@ import { Icon, type IconName } from '../components/Icon'
 import { Eyebrow, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton, useNaTela } from '../components/ui'
 import { ArtigoCard, CtaFinal, Faq, PageHero, Passos } from '../components/blocos'
 import { VideoSilvio } from '../components/VideoSilvio'
+import { areaPorSlug } from '../content/areas'
 import { artigos } from '../content/artigos'
 import { linkWhatsApp, track } from '../lib/analytics'
 import { cores, easeEmphasized, easeOut, fontes } from '../theme'
-import { SITE_URL } from '../config'
-import { useSeo, ldFaq, ldTrilha, ids } from '../lib/seo'
+import { ATENDIMENTO_INICIAL, SITE_URL } from '../config'
+import { useSeo, ldFaq, ldTrilha, ids, tituloPagina } from '../lib/seo'
 
 const CAMINHO = '/areas/aposentadoria-pcd'
 
@@ -122,8 +123,8 @@ const FAQ_PCD = [
       'Depende do grau da deficiência e do caminho escolhido: por tempo de contribuição (de 20 a 33 anos) ou por idade (60 anos para homens e 55 para mulheres, com 15 anos de contribuição). Veja os dois caminhos acima.',
   },
   {
-    pergunta: 'Quanto custa a análise inicial?',
-    resposta: 'A análise inicial é gratuita. Você conta a sua história pelo WhatsApp e a nossa equipe avalia o seu caso sem nenhum custo.',
+    pergunta: 'Como funciona o atendimento inicial?',
+    resposta: ATENDIMENTO_INICIAL,
   },
 ]
 
@@ -131,9 +132,8 @@ const MENSAGEM = 'Gostaria de saber se posso ter direito à aposentadoria da pes
 
 export function AposentadoriaPcd() {
   useSeo({
-    titulo: 'Aposentadoria PcD | Advogado Previdenciário em SP · Silvio Santana',
-    descricao:
-      'Aposentadoria da pessoa com deficiência (PcD): coluna, visão monocular, perda auditiva ou sequela de acidente podem contar. Advogado previdenciário em SP e online.',
+    titulo: tituloPagina(areaPorSlug('aposentadoria-pcd')!.tituloSeo),
+    descricao: areaPorSlug('aposentadoria-pcd')!.descricaoSeo,
     caminho: CAMINHO,
     jsonLd: [
       {

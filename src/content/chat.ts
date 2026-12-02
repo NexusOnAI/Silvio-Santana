@@ -7,7 +7,7 @@
 
 import { areaPorSlug, type Area } from './areas'
 import { artigos } from './artigos'
-import { MENSAGEM_PADRAO } from '../config'
+import { ATENDIMENTO_INICIAL, MENSAGEM_PADRAO } from '../config'
 
 export interface Atalho {
   rotulo: string
@@ -27,12 +27,12 @@ const APRESENTACAO = [
 
 const GERAIS = [
   'Atendemos segurados do INSS e servidores públicos, online em todo o Brasil e presencialmente em São Paulo.',
-  'Muitas pessoas têm direito a um benefício melhor e não sabem. Uma análise do histórico costuma esclarecer bastante.',
+  'Muitas pessoas não conhecem todas as regras previdenciárias que se aplicam ao seu caso. Uma análise do histórico ajuda a esclarecer.',
   'Se o INSS negou ou cortou o seu benefício, ainda pode haver caminhos administrativos ou judiciais.',
-  'A análise inicial do seu caso é gratuita e sem compromisso.',
+  ATENDIMENTO_INICIAL,
   'Você não precisa ter todos os documentos para começar. Nós orientamos o que for necessário.',
   'Cada caso é analisado individualmente, com base no seu histórico de contribuições e nos seus documentos.',
-  'Suas informações são tratadas com sigilo profissional e de acordo com a LGPD.',
+  'Suas informações são tratadas com sigilo profissional.',
 ]
 
 const PERGUNTAS_GERAIS = [

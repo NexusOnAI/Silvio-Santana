@@ -10,18 +10,18 @@ import Typography from '@mui/material/Typography'
 import { alpha, keyframes } from '@mui/material/styles'
 import { Icon, type IconName } from '../components/Icon'
 import { Eyebrow, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton } from '../components/ui'
-import { AreaCard, ArtigoCard, CtaFinal, Faq, LinkSeta, Passos } from '../components/blocos'
+import { AreaCard, ArtigoCard, Citacao, CtaFinal, FaixaFundo, Faq, LinkSeta, Passos } from '../components/blocos'
 import { VideoSilvio } from '../components/VideoSilvio'
 import { areaPorSlug, areasDoGrupo, caminhoArea, GRUPOS } from '../content/areas'
 import { artigos } from '../content/artigos'
 import { cores, easeOut, fontes } from '../theme'
-import { OAB } from '../config'
-import { useSeo, ldEscritorio, ldFaq } from '../lib/seo'
+import { ATENDIMENTO_INICIAL, OAB } from '../config'
+import { useSeo, ldEscritorio, ldFaq, tituloPagina } from '../lib/seo'
 
 const FAQ_HOME = [
   {
-    pergunta: 'A análise inicial do meu caso tem custo?',
-    resposta: 'A análise inicial é gratuita. Você conta a sua história pelo WhatsApp e a equipe avalia a sua situação sem nenhum custo.',
+    pergunta: 'Como funciona o atendimento inicial?',
+    resposta: ATENDIMENTO_INICIAL,
   },
   {
     pergunta: 'Vocês atendem fora de São Paulo?',
@@ -45,7 +45,7 @@ const FAQ_HOME = [
   {
     pergunta: 'Como funcionam os honorários?',
     resposta:
-      'Os honorários são combinados de forma transparente e formalizados em contrato escrito, depois que você entende o seu caso e decide seguir. Não há cobrança para a conversa inicial.',
+      'Os honorários são combinados de forma transparente e formalizados em contrato escrito, depois que você entende o seu caso e decide seguir.',
   },
 ]
 
@@ -53,9 +53,9 @@ const surgir = keyframes`from { opacity: 0; transform: translateY(16px) }`
 
 export function Home() {
   useSeo({
-    titulo: 'Silvio Santana | Advogado Previdenciário e Servidor Público em SP',
+    titulo: tituloPagina('Advogado Previdenciário e do Servidor em SP'),
     descricao:
-      'Advocacia previdenciária em São Paulo e online: aposentadorias, aposentadoria PcD, auxílio-doença, auxílio-acidente, BPC/LOAS, revisões e defesa do servidor público.',
+      'Advogado previdenciário em São Paulo e online: aposentadorias, aposentadoria PcD, auxílio-doença, auxílio-acidente, BPC/LOAS e servidor público.',
     caminho: '/',
     jsonLd: [ldEscritorio(), ldFaq(FAQ_HOME)],
   })
@@ -66,8 +66,9 @@ export function Home() {
       <Areas />
       <Servidor />
       <Principios />
-      <Destaque />
+      <PontoImportante />
       <Sobre />
+      <Destaque />
       <Secao id="como-funciona" fundo="branco">
         <Box sx={{ display: 'grid', gap: { xs: 3, md: 8 }, gridTemplateColumns: { md: '1fr 1fr' }, alignItems: 'end', mb: { xs: 6, md: 9 } }}>
           <SectionHeading eyebrow="Atendimento" title="Um processo claro, do primeiro contato à decisão" />
@@ -79,11 +80,11 @@ export function Home() {
         </Box>
         <Passos />
       </Secao>
-      <Secao fundo="marfim">
+      <Secao id="blog" fundo="marfim">
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 3, mb: { xs: 5, md: 7 } }}>
-          <SectionHeading eyebrow="Artigos" title="Publicações" />
+          <SectionHeading eyebrow="Blog" title="Publicações" />
           <Button href="/artigos" variant="tonal" endIcon={<Icon name="east" />}>
-            Todos os artigos
+            Ver o blog
           </Button>
         </Box>
         <Box sx={{ display: 'grid', columnGap: 5, gridTemplateColumns: { md: 'repeat(3, 1fr)' } }}>
@@ -301,7 +302,7 @@ function Areas() {
 // ---------------- Áreas de atuação: Servidor Público ----------------
 function Servidor() {
   return (
-    <Secao fundo="escuro">
+    <Secao id="servidor" fundo="escuro">
       <Box sx={{ display: 'grid', gap: { xs: 3, md: 8 }, gridTemplateColumns: { md: '1fr 1fr' }, alignItems: 'end' }}>
         <SectionHeading claro eyebrow="Áreas de atuação" title={GRUPOS.servidor.titulo} />
         <Reveal>
@@ -343,15 +344,27 @@ function Principios() {
           </Reveal>
         ))}
       </Box>
-      <Reveal sx={{ mt: { xs: 6, md: 10 }, pt: { xs: 6, md: 8 }, borderTop: `1px solid ${cores.linha}`, textAlign: 'center' }}>
-        <Typography sx={{ mx: 'auto', maxWidth: 860, fontFamily: fontes.titulo, fontStyle: 'italic', fontSize: { xs: '1.5rem', md: '2.1rem' }, lineHeight: 1.3 }}>
-          “Você não precisa saber se tem direito. Precisa apenas contar a sua história. A análise é com a gente.”
-        </Typography>
-        <Typography variant="eyebrow" component="p" sx={{ mt: 3, color: cores.bronzeEscuro }}>
-          Silvio Santana
-        </Typography>
-      </Reveal>
     </Secao>
+  )
+}
+
+// ---------------- Faixa com imagem de fundo ----------------
+function PontoImportante() {
+  return (
+    <FaixaFundo>
+      <Box sx={{ display: 'grid', gap: { xs: 4, md: 10 }, gridTemplateColumns: { lg: '1fr 1.2fr' } }}>
+        <SectionHeading claro eyebrow="Um ponto importante" title="Muitas pessoas não sabem quais direitos previdenciários podem ter." />
+        <Reveal sx={{ display: 'grid', gap: 2.5, pt: { lg: 6 }, color: alpha(cores.marfim, 0.82) }}>
+          <Typography>
+            Um período de trabalho esquecido, uma limitação de saúde que nunca foi considerada ou uma regra de transição pouco conhecida podem mudar a forma como o seu caso é analisado.
+          </Typography>
+          <Typography>Por isso, cada situação precisa ser estudada individualmente, a partir do seu histórico e dos seus documentos.</Typography>
+        </Reveal>
+      </Box>
+      <Box sx={{ mt: { xs: 7, md: 10 } }}>
+        <Citacao autor="Silvio Santana">Você não precisa saber se tem direito. Precisa apenas contar a sua história. A análise é com a gente.</Citacao>
+      </Box>
+    </FaixaFundo>
   )
 }
 
@@ -384,7 +397,9 @@ function Sobre() {
   return (
     <Secao id="sobre" fundo="marfim">
       <Box sx={{ display: 'grid', gap: { xs: 7, md: 10 }, gridTemplateColumns: { lg: '1fr 1.2fr' }, alignItems: 'start' }}>
-        <Reveal sx={{ position: 'relative', maxWidth: 460, mx: 'auto', width: '100%' }}>
+        <Reveal sx={{ position: 'relative', maxWidth: 460, mx: 'auto', width: '100%', pr: { xs: 2, md: 3 }, pb: { xs: 2, md: 3 } }}>
+          {/* Moldura bronze deslocada atrás da foto, como na landing page */}
+          <Box aria-hidden sx={{ position: 'absolute', top: { xs: 16, md: 24 }, left: { xs: 16, md: 24 }, right: 0, bottom: 0, border: `1px solid ${cores.bronze}` }} />
           <Box
             component="img"
             src="/images/silvio-sobre.webp"
@@ -392,14 +407,8 @@ function Sobre() {
             width={1080}
             height={1350}
             loading="lazy"
-            sx={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover' }}
+            sx={{ position: 'relative', display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover' }}
           />
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 2.5, borderBottom: `1px solid ${cores.linha}` }}>
-            <Box component="img" src="/images/logo-marca-escura.webp" alt="" width={36} height={36} loading="lazy" sx={{ width: 30, height: 'auto' }} />
-            <Typography variant="eyebrow" component="p" sx={{ color: 'text.secondary' }}>
-              Advogado · {OAB}
-            </Typography>
-          </Box>
         </Reveal>
         <Box>
           <Reveal>
@@ -408,7 +417,7 @@ function Sobre() {
               Silvio Santana
             </Typography>
             <Typography sx={{ mt: 4 }}>
-              Advogado com atuação em Direito Previdenciário há 6 anos. Ao longo desse tempo, atendeu trabalhadores, aposentados e servidores públicos que, muitas vezes, não sabiam que tinham direitos a reivindicar ou que estavam a um documento de distância de um benefício melhor.
+              Advogado com atuação em Direito Previdenciário há 6 anos. Ao longo desse tempo, atendeu trabalhadores, aposentados e servidores públicos que, muitas vezes, não conheciam as regras que se aplicavam à sua situação.
             </Typography>
             <Typography sx={{ mt: 2 }}>
               O trabalho é voltado para uma análise individualizada de cada caso, considerando a história profissional, as condições de saúde e toda a documentação, para orientar com clareza e segurança.

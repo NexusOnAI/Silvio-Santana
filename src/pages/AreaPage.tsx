@@ -12,7 +12,7 @@ import { areaPorSlug, areasDoGrupo, caminhoArea, GRUPOS } from '../content/areas
 import { artigos } from '../content/artigos'
 import { cores, easeOut, fontes } from '../theme'
 import { SITE_URL } from '../config'
-import { useSeo, ldFaq, ldTrilha, ids } from '../lib/seo'
+import { useSeo, ldFaq, ldTrilha, ids, tituloPagina } from '../lib/seo'
 import { NaoEncontrada } from './NaoEncontrada'
 
 export function AreaPage() {
@@ -30,7 +30,7 @@ function Conteudo({ slug }: { slug: string }) {
   const leituras = artigos.filter((a) => a.area === area.slug)
 
   useSeo({
-    titulo: `${area.tituloSeo} · Silvio Santana`,
+    titulo: tituloPagina(area.tituloSeo),
     descricao: area.descricaoSeo,
     caminho,
     jsonLd: [

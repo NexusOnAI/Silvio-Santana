@@ -10,6 +10,7 @@ import { criarCacheEmotion } from './emotion'
 import { SeoContext, headHtml, type Meta } from './lib/seo'
 import { areas, caminhoArea } from './content/areas'
 import { artigos } from './content/artigos'
+import { participacoes } from './content/midia'
 
 export function render(url: string) {
   const cache = criarCacheEmotion()
@@ -35,7 +36,7 @@ export const paginas: { caminho: string; prioridade: number; data?: string; site
   ...areas.map((a) => ({ caminho: caminhoArea(a), prioridade: a.slug === 'aposentadoria-pcd' ? 0.9 : 0.8 })),
   { caminho: '/artigos', prioridade: 0.7 },
   ...artigos.map((a) => ({ caminho: `/artigos/${a.slug}`, prioridade: 0.6, data: a.atualizado ?? a.data })),
-  // Feedbacks fica fora do sitemap enquanto estiver com noindex (src/pages/Feedbacks.tsx)
-  { caminho: '/feedbacks', prioridade: 0.3, sitemap: false },
+  // Na Mídia só entra no sitemap quando tiver participações (src/content/midia.ts)
+  { caminho: '/na-midia', prioridade: 0.5, sitemap: participacoes.length > 0 },
   { caminho: '/404', prioridade: 0, sitemap: false },
 ]

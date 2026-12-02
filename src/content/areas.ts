@@ -62,9 +62,9 @@ export const areas: Area[] = [
     tituloCurto: 'Aposentadoria PcD',
     icone: 'accessible_forward',
     resumo: 'Regras diferenciadas para quem trabalha ou trabalhou convivendo com uma limitação de longo prazo.',
-    tituloSeo: 'Aposentadoria PcD | Advogado Previdenciário em SP',
+    tituloSeo: 'Aposentadoria PcD: Advogado em SP',
     descricaoSeo:
-      'Aposentadoria da pessoa com deficiência (PcD): coluna, visão monocular, perda auditiva ou sequela de acidente podem contar. Advogado previdenciário em SP e online.',
+      'Aposentadoria da pessoa com deficiência (PcD): coluna, visão monocular, perda auditiva ou sequela de acidente podem contar. Advogado em SP e online.',
     chamada: '',
     abertura: '',
     paraQuem: { titulo: '', itens: [] },
@@ -82,9 +82,9 @@ export const areas: Area[] = [
     tituloCurto: 'Planejamento e cálculos',
     icone: 'calculate',
     resumo: 'Descubra a melhor regra, o melhor momento e o valor estimado da sua aposentadoria antes de pedir.',
-    tituloSeo: 'Planejamento Previdenciário e Cálculo de Aposentadoria',
+    tituloSeo: 'Planejamento Previdenciário em SP',
     descricaoSeo:
-      'Planejamento previdenciário com análise do CNIS, simulação das regras de transição e cálculo do valor estimado da aposentadoria. Atendimento online e em São Paulo.',
+      'Planejamento previdenciário: análise do CNIS, regras de transição e cálculo do valor estimado da aposentadoria. Atendimento online e em São Paulo.',
     chamada: 'Antes de pedir a aposentadoria, entenda qual regra é melhor para você.',
     abertura:
       'Depois da Reforma da Previdência de 2019, a mesma pessoa pode se encaixar em várias regras diferentes, cada uma com idade, tempo e valor próprios. O planejamento compara esses caminhos com base no seu histórico real e mostra, com números, qual faz mais sentido e quando.',
@@ -160,9 +160,9 @@ export const areas: Area[] = [
     tituloCurto: 'Aposentadorias',
     icone: 'elderly',
     resumo: 'Regras permanentes e de transição da Reforma, com análise de qual caminho se aplica a você.',
-    tituloSeo: 'Aposentadoria por Idade e Tempo de Contribuição | Advogado',
+    tituloSeo: 'Advogado de Aposentadoria do INSS em SP',
     descricaoSeo:
-      'Entenda as regras de aposentadoria por idade e por tempo de contribuição depois da Reforma da Previdência e as regras de transição. Advogado previdenciário em SP.',
+      'Aposentadoria por idade e por tempo de contribuição depois da Reforma da Previdência: regras de transição e qual se aplica a você. Advogado em SP.',
     chamada: 'Aposentadoria por idade ou por tempo de contribuição: qual regra vale para você?',
     abertura:
       'Desde a Reforma da Previdência (Emenda Constitucional 103/2019), a aposentadoria depende da data em que você começou a contribuir. Quem já contribuía antes de 13/11/2019 pode usar regras de transição, que muitas vezes são mais vantajosas do que a regra nova.',
@@ -238,9 +238,9 @@ export const areas: Area[] = [
     tituloCurto: 'Auxílio-acidente',
     icone: 'personal_injury',
     resumo: 'Indenização mensal para quem ficou com sequela de um acidente, mesmo continuando a trabalhar.',
-    tituloSeo: 'Auxílio-Acidente do INSS: quem tem direito | Advogado',
+    tituloSeo: 'Auxílio-Acidente do INSS: Advogado em SP',
     descricaoSeo:
-      'Auxílio-acidente: indenização mensal do INSS para quem ficou com sequela que reduz a capacidade de trabalho. Pode ser recebido junto com o salário. Advogado em SP.',
+      'Auxílio-acidente: indenização mensal do INSS para quem ficou com sequela de acidente. Pode ser recebido junto com o salário. Advogado em SP.',
     chamada: 'Ficou com uma sequela depois de um acidente? Você pode ter direito a uma indenização mensal.',
     abertura:
       'O auxílio-acidente é um benefício de natureza indenizatória. Ele é pago a quem, depois de um acidente de qualquer natureza, ficou com sequela permanente que reduz a capacidade para o trabalho que exercia. Diferente do auxílio-doença, você pode continuar trabalhando e receber o benefício ao mesmo tempo.',
@@ -307,6 +307,8 @@ export const areas: Area[] = [
       },
     ],
     mensagem: 'Sofri um acidente, fiquei com sequela e gostaria de saber se tenho direito ao auxílio-acidente.',
+    // Página própria e mais completa (src/pages/AuxilioAcidente.tsx); os dados acima continuam sendo usados nela
+    paginaPropria: true,
   },
   {
     slug: 'beneficio-por-incapacidade',
@@ -315,9 +317,9 @@ export const areas: Area[] = [
     tituloCurto: 'Auxílio-doença',
     icone: 'medical_services',
     resumo: 'Auxílio-doença e aposentadoria por incapacidade, da perícia ao recurso contra a negativa.',
-    tituloSeo: 'Auxílio-Doença e Aposentadoria por Incapacidade | Advogado',
+    tituloSeo: 'Auxílio-Doença e Incapacidade: Advogado',
     descricaoSeo:
-      'Benefício por incapacidade temporária (auxílio-doença) e aposentadoria por incapacidade permanente: requisitos, perícia do INSS e o que fazer em caso de negativa.',
+      'Auxílio-doença e aposentadoria por incapacidade permanente: requisitos, perícia do INSS e o que fazer se o pedido for negado. Advogado em SP.',
     chamada: 'Afastado por doença ou acidente? Entenda o seu direito ao benefício por incapacidade.',
     abertura:
       'Quando uma doença ou lesão impede o trabalho, o INSS pode conceder o benefício por incapacidade temporária (o antigo auxílio-doença) ou, se não houver possibilidade de recuperação, a aposentadoria por incapacidade permanente. A forma como a incapacidade é documentada faz muita diferença na perícia.',
@@ -393,7 +395,7 @@ export const areas: Area[] = [
     tituloCurto: 'Salário-maternidade',
     icone: 'pregnant_woman',
     resumo: 'Para mães e pais por nascimento ou adoção, inclusive desempregadas, autônomas e MEIs.',
-    tituloSeo: 'Salário-Maternidade do INSS: quem tem direito | Advogado',
+    tituloSeo: 'Salário-Maternidade: Advogado em SP',
     descricaoSeo:
       'Salário-maternidade para empregadas, desempregadas, autônomas, MEIs, seguradas especiais e adotantes. Requisitos, prazos e o que fazer se o INSS negar.',
     chamada: 'O salário-maternidade é um direito de muitas mães que nem sabem que podem pedir.',
@@ -470,7 +472,7 @@ export const areas: Area[] = [
     tituloCurto: 'BPC/LOAS',
     icone: 'volunteer_activism',
     resumo: 'Um salário mínimo por mês para idosos e pessoas com deficiência ou doença de longo prazo de baixa renda.',
-    tituloSeo: 'BPC/LOAS para Idoso e Pessoa com Deficiência | Advogado',
+    tituloSeo: 'BPC/LOAS Idoso e PcD: Advogado em SP',
     descricaoSeo:
       'BPC/LOAS: benefício de um salário mínimo para idosos a partir de 65 anos e pessoas com deficiência ou doença de longo prazo em situação de baixa renda.',
     chamada: 'BPC/LOAS: um salário mínimo por mês para quem mais precisa, mesmo sem nunca ter contribuído.',
@@ -548,9 +550,9 @@ export const areas: Area[] = [
     tituloCurto: 'Revisão de benefício',
     icone: 'published_with_changes',
     resumo: 'Correção de aposentadorias e benefícios calculados com erro, dentro do prazo de dez anos.',
-    tituloSeo: 'Revisão de Aposentadoria e Benefício do INSS | Advogado',
+    tituloSeo: 'Revisão de Aposentadoria INSS: Advogado',
     descricaoSeo:
-      'Revisão de aposentadoria e benefícios do INSS: períodos não computados, tempo especial, salários errados e erros de cálculo. Prazo de dez anos. Advogado em SP.',
+      'Revisão de aposentadoria do INSS: períodos não contados, tempo especial, salários errados e erros de cálculo. Prazo de dez anos. Advogado em SP.',
     chamada: 'Seu benefício pode ter sido calculado com erro. A revisão corrige o valor e pode gerar atrasados.',
     abertura:
       'É comum o INSS conceder um benefício sem considerar todos os períodos trabalhados ou com salários errados no cálculo. A revisão corrige esses pontos e pode aumentar o valor mensal, com pagamento das diferenças. Há prazo: em regra, dez anos contados do primeiro pagamento.',
@@ -628,7 +630,7 @@ export const areas: Area[] = [
     tituloCurto: 'PAD',
     icone: 'gavel',
     resumo: 'Defesa técnica de servidores em sindicâncias e processos disciplinares, desde a instauração.',
-    tituloSeo: 'Advogado para PAD e Sindicância de Servidor Público',
+    tituloSeo: 'Advogado para PAD de Servidor Público',
     descricaoSeo:
       'Defesa de servidores públicos em processo administrativo disciplinar (PAD) e sindicância: acompanhamento, defesa escrita, recursos e revisão judicial.',
     chamada: 'Respondendo a um PAD ou sindicância? A defesa técnica faz diferença desde o primeiro ato.',
@@ -706,9 +708,9 @@ export const areas: Area[] = [
     tituloCurto: 'Readaptação',
     icone: 'swap_horiz',
     resumo: 'Para servidores com limitação de saúde que precisam de atribuições compatíveis, sem perder a remuneração.',
-    tituloSeo: 'Readaptação de Servidor Público por Motivo de Saúde',
+    tituloSeo: 'Readaptação de Servidor: Advogado em SP',
     descricaoSeo:
-      'Readaptação funcional do servidor público com limitação física ou mental: requisitos, junta médica, manutenção da remuneração e o que fazer em caso de negativa.',
+      'Readaptação do servidor público com limitação física ou mental: requisitos, junta médica, manutenção da remuneração e o que fazer se for negada.',
     chamada: 'Sua saúde mudou, mas você ainda pode trabalhar. A readaptação é o caminho para continuar com segurança.',
     abertura:
       'A readaptação permite que o servidor com limitação física ou mental, que já não consegue exercer todas as atribuições do cargo, passe a desempenhar funções compatíveis com a sua condição. Desde a Emenda Constitucional 103/2019, a Constituição garante que a readaptação mantenha a remuneração do cargo de origem.',
@@ -784,9 +786,9 @@ export const areas: Area[] = [
     tituloCurto: 'Aposentadoria do servidor',
     icone: 'account_balance',
     resumo: 'Regimes próprios, regras de transição, integralidade e paridade, abono de permanência e averbação.',
-    tituloSeo: 'Aposentadoria do Servidor Público (RPPS) | Advogado',
+    tituloSeo: 'Aposentadoria do Servidor: Advogado (RPPS)',
     descricaoSeo:
-      'Aposentadoria do servidor público em regime próprio (RPPS): regras de transição, integralidade e paridade, professor, abono de permanência e averbação de tempo do INSS.',
+      'Aposentadoria do servidor público (RPPS): regras de transição, integralidade e paridade, professor, abono de permanência e averbação do INSS.',
     chamada: 'Aposentadoria do servidor: regras próprias, que dependem da data de ingresso e do seu ente.',
     abertura:
       'O servidor efetivo se aposenta por um regime próprio de previdência (RPPS), com regras que variam entre União, estados e municípios. Data de ingresso no serviço público, tempo no cargo e na carreira e tempo de contribuição em outros regimes definem o direito à integralidade, à paridade e ao melhor momento para se aposentar.',

@@ -31,15 +31,20 @@ for (const p of paginas) {
   console.log(`${p.caminho.padEnd(52)} ${Math.round(pagina.length / 1024)} KB`)
 }
 
-const hoje = new Date().toISOString().slice(0, 10)
+// lastmod só para páginas com data real (artigos). Usar a data do build em todas faria o Google
+// passar a ignorar o lastmod do site inteiro.
 const urls = paginas
   .filter((p) => p.sitemap !== false)
-  .map(
-    (p) => `  <url>
-    <loc>${siteUrl}${p.caminho}</loc>
-    <lastmod>${p.data ?? hoje}</lastmod>
-    <priority>${p.prioridade.toFixed(1)}</priority>
-  </url>`
+  .map((p) =>
+    [
+      '  <url>',
+      `    <loc>${siteUrl}${p.caminho}</loc>`,
+      p.data && `    <lastmod>${p.data}</lastmod>`,
+      `    <priority>${p.prioridade.toFixed(1)}</priority>`,
+      '  </url>',
+    ]
+      .filter(Boolean)
+      .join('\n')
   )
 writeFileSync(
   join(dist, 'sitemap.xml'),

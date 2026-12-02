@@ -12,9 +12,9 @@ import { useSeo, ldTrilha, ids } from '../lib/seo'
 
 export function Artigos() {
   useSeo({
-    titulo: 'Artigos sobre INSS e Servidor Público | Silvio Santana',
+    titulo: 'Blog: artigos sobre INSS e Servidor Público | Silvio Santana',
     descricao:
-      'Artigos de Silvio Santana, advogado, sobre aposentadoria da pessoa com deficiência, perícia do INSS, benefícios por incapacidade e previdência do servidor público.',
+      'Blog do advogado Silvio Santana: aposentadoria da pessoa com deficiência, perícia do INSS, benefícios por incapacidade e previdência do servidor.',
     caminho: '/artigos',
     jsonLd: [
       {
@@ -32,7 +32,7 @@ export function Artigos() {
       },
       ldTrilha([
         { nome: 'Início', caminho: '/' },
-        { nome: 'Artigos', caminho: '/artigos' },
+        { nome: 'Blog', caminho: '/artigos' },
       ]),
     ],
   })
@@ -41,8 +41,8 @@ export function Artigos() {
   return (
     <>
       <PageHero
-        trilha={[{ rotulo: 'Início', href: '/' }, { rotulo: 'Artigos' }]}
-        eyebrow="Artigos"
+        trilha={[{ rotulo: 'Início', href: '/' }, { rotulo: 'Blog' }]}
+        eyebrow="Blog"
         titulo="Conteúdo para entender os seus direitos"
         texto="Textos escritos por Silvio Santana para explicar, com clareza, os seus direitos junto ao INSS e à previdência do servidor público."
         icone="menu_book"

@@ -4,6 +4,7 @@
 
 import { createContext, useContext, useEffect } from 'react'
 import { SITE_URL, NOME, OAB, EMAIL, INSTAGRAM } from '../config'
+import { areas, caminhoArea, GRUPOS } from '../content/areas'
 
 export interface Meta {
   titulo: string
@@ -18,6 +19,12 @@ export interface Meta {
 }
 
 export const ROBOTS_PADRAO = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+// Página que ainda não deve aparecer no Google (ex.: sem conteúdo), mas cujos links devem ser seguidos
+export const ROBOTS_OCULTO = 'noindex, follow'
+
+// Título da aba e do Google: acrescenta a marca só se couber em 60 caracteres (o Google corta títulos maiores)
+const MARCA = ' | Silvio Santana'
+export const tituloPagina = (base: string) => (base.length + MARCA.length <= 60 ? base + MARCA : base)
 
 // Coletor usado na pré-renderização
 export const SeoContext = createContext<{ meta?: Meta } | null>(null)
@@ -78,7 +85,11 @@ export function headHtml(meta: Meta) {
     `<meta property="og:image" content="${imagem}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Silvio Santana, advogado previdenciário em São Paulo" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(meta.titulo)}" />`,
+    `<meta name="twitter:description" content="${esc(meta.descricao)}" />`,
+    `<meta name="twitter:image" content="${imagem}" />`,
   ]
   if (meta.publicado) linhas.push(`<meta property="article:published_time" content="${meta.publicado}" />`)
   if (meta.modificado) linhas.push(`<meta property="article:modified_time" content="${meta.modificado}" />`)
@@ -139,6 +150,15 @@ export const ldEscritorio = () => ({
       ],
       address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
       employee: { '@id': ids.silvio },
+      // Serviços com link para a página de cada área (ajuda o Google a ligar o escritório às buscas por serviço)
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Áreas de atuação',
+        itemListElement: areas.map((a) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: a.titulo, url: SITE_URL + caminhoArea(a), category: GRUPOS[a.grupo].titulo },
+        })),
+      },
     },
     {
       '@type': 'Person',

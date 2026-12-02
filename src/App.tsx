@@ -14,9 +14,10 @@ import { iniciarAnalytics } from './lib/analytics'
 import { Home } from './pages/Home'
 import { AreaPage } from './pages/AreaPage'
 import { AposentadoriaPcd } from './pages/AposentadoriaPcd'
+import { AuxilioAcidente } from './pages/AuxilioAcidente'
 import { Artigos } from './pages/Artigos'
 import { ArtigoPage } from './pages/ArtigoPage'
-import { Feedbacks } from './pages/Feedbacks'
+import { NaMidia } from './pages/NaMidia'
 import { NaoEncontrada } from './pages/NaoEncontrada'
 
 // Rola para o topo ao trocar de página, ou até a seção quando o link tem #
@@ -55,10 +56,11 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/areas/aposentadoria-pcd" element={<AposentadoriaPcd />} />
+          <Route path="/areas/auxilio-acidente" element={<AuxilioAcidente />} />
           <Route path="/areas/:slug" element={<AreaPage />} />
           <Route path="/artigos" element={<Artigos />} />
           <Route path="/artigos/:slug" element={<ArtigoPage />} />
-          <Route path="/feedbacks" element={<Feedbacks />} />
+          <Route path="/na-midia" element={<NaMidia />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>

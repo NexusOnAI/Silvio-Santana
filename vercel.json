@@ -8,7 +8,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/artigos.html", "destination": "/artigos", "permanent": true },
-    { "source": "/feedbacks.html", "destination": "/feedbacks", "permanent": true },
+    { "source": "/feedbacks", "destination": "/", "permanent": true },
+    { "source": "/feedbacks.html", "destination": "/", "permanent": true },
     { "source": "/artigos/:slug.html", "destination": "/artigos/:slug", "permanent": true }
   ],
   "headers": [

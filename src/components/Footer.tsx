@@ -45,7 +45,7 @@ export function Footer() {
     { whats: true, rotulo: TELEFONE_TEXTO, href: linkWhatsApp(), externo: true },
     { icone: 'mail', rotulo: EMAIL, href: `mailto:${EMAIL}` },
     { icone: 'public', rotulo: INSTAGRAM.usuario, href: INSTAGRAM.url, externo: true },
-    { icone: 'location_on', rotulo: 'São Paulo/SP · online em todo o Brasil', href: '/#contato' },
+    { icone: 'location_on', rotulo: 'São Paulo/SP · online em todo o Brasil', href: '/#contato' },
   ]
 
   return (
@@ -93,10 +93,10 @@ export function Footer() {
               </Typography>
               <Box sx={{ display: 'grid' }}>
                 {[
-                  ['/#sobre', 'Quem somos'],
+                  ['/#sobre', 'Sobre'],
                   ['/#como-funciona', 'Como funciona'],
-                  ['/artigos', 'Artigos'],
-                  ['/feedbacks', 'Feedbacks'],
+                  ['/artigos', 'Blog'],
+                  ['/na-midia', 'Na Mídia'],
                 ].map(([href, rotulo]) => (
                   <ButtonBase key={href} href={href} sx={link}>
                     {rotulo}
@@ -118,7 +118,7 @@ export function Footer() {
                   target={c.externo ? '_blank' : undefined}
                   rel={c.externo ? 'noopener' : undefined}
                   onClick={c.whats ? () => track('generate_lead', { origem: 'rodape' }) : undefined}
-                  sx={{ ...link, wordBreak: 'break-all' }}
+                  sx={{ ...link, overflowWrap: 'anywhere' }}
                 >
                   {c.whats ? <WhatsAppIcon sx={{ fontSize: 18, color: cores.bronzeClaro }} /> : <Icon name={c.icone!} sx={{ fontSize: 18, color: cores.bronzeClaro }} />}
                   {c.rotulo}
@@ -140,8 +140,10 @@ export function Footer() {
             fontSize: '0.78rem',
           }}
         >
-          <Typography sx={{ fontSize: 'inherit', maxWidth: 680, color: alpha(cores.marfim, 0.42) }}>
-            As informações deste site têm caráter informativo e não substituem a análise individual de cada caso. Não há garantia de resultado.
+          {/* Uma frase por linha (no celular, cada uma quebra naturalmente, sem palavra sozinha no fim) */}
+          <Typography sx={{ fontSize: 'inherit', color: alpha(cores.marfim, 0.42), textWrap: 'pretty' }}>
+            As informações deste site têm caráter informativo e não substituem a análise individual de cada caso.
+            <Box component="br" sx={{ display: { xs: 'none', sm: 'inline' } }} /> Não há garantia de resultado.
           </Typography>
           <Typography sx={{ fontSize: 'inherit', color: alpha(cores.marfim, 0.5) }}>
             © {new Date().getFullYear()} {NOME} · {OAB}
