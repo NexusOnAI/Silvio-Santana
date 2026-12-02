@@ -22,7 +22,7 @@ const VERDE_ESCURO = '#128C7E'
 const FUNDO_CONVERSA = '#efeae2'
 
 // Tempos (ms)
-const ABRE_EM = { computador: 2500, celular: 6000 }
+const ABRE_EM = { computador: 2500 }
 const PAUSA_ENTRE_MENSAGENS = 650
 const CHAVE_FECHADO = 'chat-whats-fechado'
 
@@ -64,8 +64,10 @@ export function WhatsAppWidget() {
   // Abre sozinho na primeira visita da sessão
   useEffect(() => {
     if (lerFechado()) return
-    const celular = window.matchMedia('(max-width: 600px)').matches
-    const t = window.setTimeout(() => setAberto(true), celular ? ABRE_EM.celular : ABRE_EM.computador)
+    // No celular não abre sozinho: a janela cobriria metade da tela e travaria carrosséis e links.
+    // Lá o botão mostra só o selo com o número de mensagens.
+    if (window.matchMedia('(max-width: 600px)').matches) return
+    const t = window.setTimeout(() => setAberto(true), ABRE_EM.computador)
     return () => window.clearTimeout(t)
   }, [])
 
@@ -118,6 +120,10 @@ export function WhatsAppWidget() {
         right: 'max(1rem, env(safe-area-inset-right))',
         bottom: 'max(1rem, env(safe-area-inset-bottom))',
         zIndex: 1100,
+        // O contêiner não recebe toques: com o chat fechado, a janela invisível ainda ocupa espaço
+        // e bloquearia os links da página atrás dela. Só a janela aberta e o botão recebem toques.
+        pointerEvents: 'none',
+        '& > *': { pointerEvents: 'auto' },
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
@@ -141,6 +147,7 @@ export function WhatsAppWidget() {
           opacity: aberto ? 1 : 0,
           transform: aberto ? 'none' : 'scale(.92) translateY(12px)',
           visibility: aberto ? 'visible' : 'hidden',
+          pointerEvents: aberto ? 'auto' : 'none !important',
           transition: `opacity .35s ${easeOut}, transform .5s ${easeEmphasized}, visibility .35s`,
         }}
       >

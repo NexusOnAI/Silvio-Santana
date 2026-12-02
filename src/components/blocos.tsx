@@ -251,7 +251,7 @@ export function CtaFinal({
   return (
     <Box component="section" id={id} sx={{ position: 'relative', overflow: 'hidden', bgcolor: cores.grafite, color: cores.marfim, borderTop: `1px solid ${cores.linhaClara}` }}>
       <Container maxWidth="lg" sx={{ px: { xs: 2.5, md: 4 }, display: 'grid', gridTemplateColumns: { lg: '1.3fr 1fr' }, alignItems: 'end', gap: 4 }}>
-        <Box sx={{ py: { xs: 10, md: 14 } }}>
+        <Box sx={{ pt: { xs: 10, md: 14 }, pb: { xs: 2, lg: 14 } }}>
           <Reveal>
             <Eyebrow claro>{eyebrow}</Eyebrow>
             <Typography variant="h2" sx={{ mt: 2.5, color: cores.marfim, maxWidth: 620 }}>
@@ -276,15 +276,16 @@ export function CtaFinal({
           height={1392}
           loading="lazy"
           sx={{
-            display: { xs: 'none', lg: 'block' },
-            // Ocupa toda a altura da seção, colada no topo (sem faixa vazia acima da foto)
+            display: 'block',
+            // Computador: à direita, ocupando toda a altura da seção, colada no topo.
+            // Celular e tablet: abaixo do texto, centralizada, encostada no fim da seção.
             width: '100%',
-            maxWidth: 400,
-            height: '100%',
-            alignSelf: 'stretch',
+            maxWidth: { xs: 340, lg: 400 },
+            height: { xs: 'auto', lg: '100%' },
+            alignSelf: { xs: 'end', lg: 'stretch' },
             objectFit: 'cover',
             objectPosition: 'center top',
-            justifySelf: 'end',
+            justifySelf: { xs: 'center', lg: 'end' },
             maskImage: 'linear-gradient(to bottom, #000 70%, transparent), linear-gradient(to right, transparent, #000 20%, #000 80%, transparent)',
             maskComposite: 'intersect',
             WebkitMaskComposite: 'source-in',
