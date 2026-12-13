@@ -12,6 +12,7 @@ import { Icon, type IconName } from '../components/Icon'
 import { Eyebrow, fotoCard, IconeTonal, ListaCheck, Reveal, Secao, SectionHeading, WhatsButton } from '../components/ui'
 import { AreaCard, ArtigoCard, Citacao, CtaFinal, FaixaFundo, Faq, LinkSeta, Passos } from '../components/blocos'
 import { VideoSilvio } from '../components/VideoSilvio'
+import { DIREITOS_IR } from './IsencaoIr'
 import { areaPorSlug, areasDoGrupo, caminhoArea, GRUPOS } from '../content/areas'
 import { artigos } from '../content/artigos'
 import { cores, easeOut, fontes } from '../theme'
@@ -55,7 +56,7 @@ export function Home() {
   useSeo({
     titulo: tituloPagina('Advogado Previdenciário e do Servidor em SP'),
     descricao:
-      'Advogado previdenciário em São Paulo e online: aposentadorias, aposentadoria PcD, auxílio-doença, auxílio-acidente, BPC/LOAS e servidor público.',
+      'Advogado previdenciário em São Paulo e online: aposentadorias, aposentadoria PcD, auxílio-doença, auxílio-acidente, BPC/LOAS, servidor público e isenção de IR por doença grave.',
     caminho: '/',
     jsonLd: [ldEscritorio(), ldFaq(FAQ_HOME)],
   })
@@ -65,6 +66,7 @@ export function Home() {
       <Hero />
       <Areas />
       <Servidor />
+      <IsencaoIrHome />
       <Principios />
       <PontoImportante />
       <Sobre />
@@ -229,8 +231,23 @@ function Hero() {
 
 // ---------------- Áreas de atuação: INSS ----------------
 function Areas() {
-  const pcd = areaPorSlug('aposentadoria-pcd')!
-  const inss = areasDoGrupo('inss').filter((a) => a.slug !== pcd.slug)
+  const destaques = [
+    {
+      area: areaPorSlug('aposentadoria-pcd')!,
+      foto: 'mobilidade',
+      invertido: false,
+      texto:
+        'Coluna, visão monocular, perda auditiva, sequelas de acidente e outras condições de longo prazo podem reduzir o tempo ou a idade para se aposentar, mesmo para quem nunca se considerou uma pessoa com deficiência.',
+    },
+    {
+      area: areaPorSlug('auxilio-acidente')!,
+      foto: 'acidente',
+      invertido: true,
+      texto:
+        'Ficou com uma sequela depois de um acidente de qualquer natureza, no trabalho, no trânsito ou em casa? Você pode ter direito a uma indenização mensal do INSS e continuar trabalhando e recebendo o salário normalmente.',
+    },
+  ]
+  const inss = areasDoGrupo('inss').filter((a) => !destaques.some((d) => d.area.slug === a.slug))
   return (
     <Secao id="areas" fundo="marfim">
       <Box sx={{ display: 'grid', gap: { xs: 3, md: 8 }, gridTemplateColumns: { md: '1fr 1fr' }, alignItems: 'end' }}>
@@ -251,35 +268,35 @@ function Areas() {
         </Typography>
       </Reveal>
 
-      {/* Destaque: Aposentadoria PcD */}
-      <Reveal sx={{ mt: 5 }}>
-        <ButtonBase
-          href={caminhoArea(pcd)}
-          sx={{ width: '100%', display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, textAlign: 'left', bgcolor: cores.grafite, color: cores.marfim, alignItems: 'stretch' }}
-        >
-          <Box
-            component="img"
-            {...fotoCard("mobilidade", "(min-width: 900px) 50vw, 100vw")}
-            alt=""
-            loading="lazy"
-            sx={{ width: '100%', height: { xs: 240, md: '100%' }, minHeight: { md: 420 }, objectFit: 'cover', filter: 'saturate(.55) sepia(.1)' }}
-          />
-          <Box sx={{ p: { xs: 4, md: 6 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <Eyebrow claro>Área de destaque</Eyebrow>
-            <Typography variant="h2" component="h3" sx={{ mt: 2.5, color: cores.marfim }}>
-              {pcd.titulo}
-            </Typography>
-            <Typography sx={{ mt: 2.5, mb: 4, color: alpha(cores.marfim, 0.72) }}>
-              Coluna, visão monocular, perda auditiva, sequelas de acidente e outras condições de longo prazo podem reduzir o tempo ou a idade para se aposentar, mesmo para quem nunca se considerou uma pessoa com deficiência.
-            </Typography>
-            <LinkSeta claro>Conhecer a área</LinkSeta>
-          </Box>
-        </ButtonBase>
-      </Reveal>
+      {/* Destaques: Aposentadoria PcD e Auxílio-acidente */}
+      {destaques.map((d, i) => (
+        <Reveal key={d.area.slug} sx={{ mt: i === 0 ? 5 : { xs: 3, md: 4 } }}>
+          <ButtonBase
+            href={caminhoArea(d.area)}
+            sx={{ width: '100%', display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, textAlign: 'left', bgcolor: cores.grafite, color: cores.marfim, alignItems: 'stretch' }}
+          >
+            <Box
+              component="img"
+              {...fotoCard(d.foto, "(min-width: 900px) 50vw, 100vw")}
+              alt=""
+              loading="lazy"
+              sx={{ width: '100%', height: { xs: 240, md: '100%' }, minHeight: { md: 420 }, objectFit: 'cover', filter: 'saturate(.55) sepia(.1)', order: { md: d.invertido ? 2 : 0 } }}
+            />
+            <Box sx={{ p: { xs: 4, md: 6 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <Eyebrow claro>Área de destaque</Eyebrow>
+              <Typography variant="h2" component="h3" sx={{ mt: 2.5, color: cores.marfim }}>
+                {d.area.titulo}
+              </Typography>
+              <Typography sx={{ mt: 2.5, mb: 4, color: alpha(cores.marfim, 0.72) }}>{d.texto}</Typography>
+              <LinkSeta claro>Conhecer a área</LinkSeta>
+            </Box>
+          </ButtonBase>
+        </Reveal>
+      ))}
 
       <Box sx={{ mt: { xs: 4, md: 6 }, display: 'grid', columnGap: 5, gridTemplateColumns: { sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' } }}>
         {inss.map((a, i) => (
-          <AreaCard key={a.slug} area={a} delay={i % 3} numero={i + 2} />
+          <AreaCard key={a.slug} area={a} delay={i % 3} numero={i + destaques.length + 1} />
         ))}
         {/* Fecha a grade com um convite ao contato */}
         <Reveal delay={2} sx={{ height: '100%' }}>
@@ -316,6 +333,59 @@ function Servidor() {
           <AreaCard key={a.slug} area={a} escuro delay={i} numero={i + 1} />
         ))}
       </Box>
+    </Secao>
+  )
+}
+
+// ---------------- Áreas de atuação: Isenção de IR (vale para INSS e servidor) ----------------
+function IsencaoIrHome() {
+  const area = areaPorSlug('isencao-ir-doenca-grave')!
+  return (
+    <Secao id="isencao-ir" fundo="marfim">
+      <Box sx={{ display: 'grid', gap: { xs: 3, md: 8 }, gridTemplateColumns: { md: '1fr 1fr' }, alignItems: 'end' }}>
+        <SectionHeading eyebrow="Áreas de atuação" title={GRUPOS.ir.titulo} />
+        <Reveal>
+          <Typography sx={{ color: 'text.secondary', maxWidth: 480 }}>
+            Um direito que vale tanto para aposentados e pensionistas do INSS quanto para servidores públicos aposentados.
+          </Typography>
+        </Reveal>
+      </Box>
+      <Reveal sx={{ mt: { xs: 6, md: 9 } }}>
+        <ButtonBase
+          href={caminhoArea(area)}
+          sx={{ width: '100%', display: 'grid', gridTemplateColumns: { md: '1fr 1fr' }, textAlign: 'left', bgcolor: cores.grafite, color: cores.marfim, alignItems: 'stretch' }}
+        >
+          <Box
+            component="img"
+            {...fotoCard('ir-casal', '(min-width: 900px) 50vw, 100vw')}
+            alt=""
+            loading="lazy"
+            sx={{ width: '100%', height: { xs: 240, md: '100%' }, minHeight: { md: 460 }, objectFit: 'cover', filter: 'saturate(.55) sepia(.1)' }}
+          />
+          <Box sx={{ p: { xs: 4, md: 6 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <Eyebrow claro>Área de destaque</Eyebrow>
+            <Typography variant="h2" component="h3" sx={{ mt: 2.5, color: cores.marfim }}>
+              {area.titulo}
+            </Typography>
+            <Typography sx={{ mt: 2, fontFamily: fontes.titulo, fontStyle: 'italic', fontSize: { xs: '1.15rem', md: '1.3rem' }, color: cores.bronzeClaro }}>{area.chamada}</Typography>
+            <Typography sx={{ mt: 2, color: alpha(cores.marfim, 0.72) }}>{area.resumo}</Typography>
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, my: 3 }}>
+            {DIREITOS_IR.map((d) => (
+              <Box component="li" key={d.titulo} sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 1.5, borderBottom: `1px solid ${alpha(cores.marfim, 0.1)}`, '&:last-of-type': { borderBottom: 0 } }}>
+                <Box sx={{ flexShrink: 0, display: 'grid', placeItems: 'center', width: 40, height: 40, bgcolor: cores.dourado, color: cores.sobreDourado }}>
+                  <Icon name={d.icone} sx={{ fontSize: 20 }} />
+                </Box>
+                <Box>
+                  <Typography sx={{ fontFamily: fontes.titulo, fontSize: '1.2rem', lineHeight: 1.2 }}>{d.titulo}</Typography>
+                  <Typography sx={{ fontSize: '0.9rem', color: alpha(cores.marfim, 0.7) }}>{d.texto}</Typography>
+                </Box>
+              </Box>
+            ))}
+          </Box>
+            <LinkSeta claro>Conheça seus direitos</LinkSeta>
+          </Box>
+        </ButtonBase>
+      </Reveal>
     </Secao>
   )
 }

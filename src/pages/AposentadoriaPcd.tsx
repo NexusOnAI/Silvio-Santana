@@ -483,7 +483,7 @@ function PontoImportante() {
           </Reveal>
         </Box>
         <Reveal sx={{ mt: { xs: 7, md: 10 }, mx: 'auto', maxWidth: 860, py: { xs: 5, md: 7 }, borderBlock: `1px solid ${alpha(cores.bronze, 0.4)}`, textAlign: 'center' }}>
-          <Icon name="format_quote" sx={{ fontSize: 44, color: cores.bronzeClaro }} />
+          <Box aria-hidden sx={{ fontFamily: fontes.titulo, fontSize: { xs: '4.5rem', md: '5.5rem' }, lineHeight: 1, height: { xs: '2.6rem', md: '3.2rem' }, color: cores.bronzeClaro }}>&ldquo;</Box>
           <Typography component="blockquote" sx={{ m: 0, mt: 1, fontFamily: fontes.titulo, fontStyle: 'italic', fontSize: { xs: '1.5rem', md: '2.1rem' }, lineHeight: 1.3 }}>
             Você não precisa saber se tem direito. Precisa apenas contar a sua história. A análise é com a gente.
           </Typography>

@@ -15,6 +15,7 @@ import { Home } from './pages/Home'
 import { AreaPage } from './pages/AreaPage'
 import { AposentadoriaPcd } from './pages/AposentadoriaPcd'
 import { AuxilioAcidente } from './pages/AuxilioAcidente'
+import { IsencaoIr } from './pages/IsencaoIr'
 import { Artigos } from './pages/Artigos'
 import { ArtigoPage } from './pages/ArtigoPage'
 import { NaMidia } from './pages/NaMidia'
@@ -69,6 +70,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/areas/aposentadoria-pcd" element={<AposentadoriaPcd />} />
           <Route path="/areas/auxilio-acidente" element={<AuxilioAcidente />} />
+          <Route path="/areas/isencao-ir-doenca-grave" element={<IsencaoIr />} />
           <Route path="/areas/:slug" element={<AreaPage />} />
           <Route path="/artigos" element={<Artigos />} />
           <Route path="/artigos/:slug" element={<ArtigoPage />} />

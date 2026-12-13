@@ -7,7 +7,7 @@
 
 import type { IconName } from '../components/Icon'
 
-export type Grupo = 'inss' | 'servidor'
+export type Grupo = 'inss' | 'servidor' | 'ir'
 
 export interface Area {
   slug: string
@@ -50,6 +50,11 @@ export const GRUPOS: Record<Grupo, { titulo: string; subtitulo: string; icone: I
     titulo: 'Servidor Público',
     subtitulo: 'Regimes próprios e direito administrativo',
     icone: 'shield_person',
+  },
+  ir: {
+    titulo: 'Isenção de IR',
+    subtitulo: 'Aposentados, pensionistas e servidores com doença grave',
+    icone: 'receipt_long',
   },
 }
 
@@ -856,6 +861,90 @@ export const areas: Area[] = [
       },
     ],
     mensagem: 'Sou servidor público e gostaria de orientação sobre a minha aposentadoria.',
+  },
+  // ======================= ISENÇÃO DE IR =======================
+  // Vale para os dois públicos (INSS e servidor). Página própria: src/pages/IsencaoIr.tsx
+  {
+    slug: 'isencao-ir-doenca-grave',
+    grupo: 'ir',
+    titulo: 'Isenção de Imposto de Renda por Doença Grave',
+    tituloCurto: 'Isenção de IR por doença grave',
+    icone: 'receipt_long',
+    resumo: 'Aposentados e pensionistas diagnosticados com determinadas doenças podem ter direito à isenção do IR e à restituição de valores pagos indevidamente.',
+    tituloSeo: 'Isenção de IR por Doença Grave: Advogado em SP',
+    descricaoSeo:
+      'Isenção de Imposto de Renda por doença grave para aposentados, pensionistas e servidores: câncer, cardiopatia, visão monocular e outras. Restituição de até 5 anos.',
+    chamada: 'A sua saúde merece atenção. Os seus direitos também.',
+    abertura:
+      'Prevista no artigo 6º, incisos XIV e XXI, da Lei nº 7.713/1988, a isenção do Imposto de Renda é um direito concedido aos beneficiários que apresentam determinadas doenças previstas na legislação e recebem rendimentos abrangidos pela norma.',
+    paraQuem: {
+      titulo: 'Quem tem direito?',
+      itens: [
+        'Aposentados pelo INSS',
+        'Servidores públicos aposentados, sejam federais, estaduais ou municipais',
+        'Pensionistas',
+        'Militares reformados ou da reserva remunerada',
+        'Beneficiários de determinadas modalidades de previdência complementar',
+      ],
+    },
+    pontos: [
+      { icone: 'money_off', titulo: 'Fim dos descontos', texto: 'A isenção afasta os descontos mensais de IR sobre a aposentadoria ou a pensão.' },
+      { icone: 'currency_exchange', titulo: 'Restituição', texto: 'Possibilidade de recuperar o imposto pago indevidamente nos últimos cinco anos.' },
+      { icone: 'event_available', titulo: 'Diagnóstico posterior', texto: 'O direito pode existir mesmo quando a doença foi diagnosticada depois da aposentadoria ou da pensão.' },
+      { icone: 'healing', titulo: 'Doença controlada', texto: 'A remissão ou a ausência de sintomas atuais não afastam, por si só, o direito à isenção.' },
+    ],
+    atuacao: [
+      'Análise do histórico médico, previdenciário e tributário',
+      'Orientação sobre os documentos que comprovam o direito',
+      'Análise dos valores retroativos que podem ser restituídos',
+      'Pedido administrativo ou ação judicial, conforme o caso',
+      'Acompanhamento de todo o procedimento',
+    ],
+    documentos: [
+      'Documentos pessoais',
+      'Comprovante de aposentadoria ou pensão',
+      'Holerites ou extratos de pagamento do benefício',
+      'Informes de rendimentos',
+      'Declarações de Imposto de Renda',
+      'Laudos e relatórios médicos',
+      'Exames que comprovem o diagnóstico',
+      'Histórico de tratamentos realizados',
+      'Eventual decisão administrativa de indeferimento',
+    ],
+    faq: [
+      {
+        pergunta: 'Quem teve câncer e está curado pode ter direito?',
+        resposta: 'Sim. A remissão da doença não impede, por si só, o reconhecimento da isenção.',
+      },
+      {
+        pergunta: 'Quem possui visão monocular pode solicitar a isenção?',
+        resposta: 'Sim. A cegueira monocular está abrangida pela hipótese legal de cegueira.',
+      },
+      {
+        pergunta: 'Preciso estar aposentado por invalidez?',
+        resposta: 'Não. A modalidade da aposentadoria não impede o reconhecimento do direito.',
+      },
+      {
+        pergunta: 'Servidor público aposentado também tem direito?',
+        resposta: 'Sim. A legislação também contempla aposentados vinculados aos regimes próprios de previdência social.',
+      },
+      {
+        pergunta: 'Ainda estou trabalhando. Posso obter a isenção?',
+        resposta:
+          'A isenção por doença grave não abrange os rendimentos provenientes do trabalho ativo. Caso a pessoa também receba aposentadoria ou pensão, esses rendimentos poderão ser abrangidos pela isenção.',
+      },
+      {
+        pergunta: 'Preciso de um laudo médico oficial?',
+        resposta:
+          'Na via administrativa, exige-se, em regra, laudo emitido por serviço médico oficial. Na via judicial, outros documentos médicos poderão ser aceitos como prova suficiente, conforme a Súmula 598 do STJ.',
+      },
+      {
+        pergunta: 'Meu pedido foi negado. O que posso fazer?',
+        resposta: 'É possível avaliar os motivos do indeferimento e verificar o cabimento de recurso administrativo ou ação judicial.',
+      },
+    ],
+    mensagem: 'Gostaria de saber se posso ter direito à isenção do Imposto de Renda por doença grave.',
+    paginaPropria: true,
   },
 ]
 

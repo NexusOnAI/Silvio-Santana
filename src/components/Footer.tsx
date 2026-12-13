@@ -87,6 +87,7 @@ export function Footer() {
 
           <Box sx={{ display: 'grid', gap: 4, alignContent: 'start' }}>
             <ColunaAreas grupo="servidor" />
+            <ColunaAreas grupo="ir" />
             <Box>
               <Typography variant="eyebrow" component="p" sx={titulo}>
                 Escritório

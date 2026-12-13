@@ -1,5 +1,6 @@
 // Cabeçalho fixo branco, com o logo na cor original (preto).
-// Menu: Início, Sobre, INSS, Servidor Público, Blog, Na Mídia e Contato.
+// Menu: Início, Sobre, INSS, Servidor Público, Isenção de IR, Blog, Na Mídia e Contato.
+// Isenção de IR é um link direto para a página da área (a categoria tem uma área só).
 // INSS e Servidor Público abrem um painel com as áreas do grupo ao passar o mouse (ou com clique/toque).
 // Links soltos, sem caixa; ao passar o mouse, o item ganha uma pílula bronze (efeito da landing page).
 // No celular, o botão abre um painel em tela cheia.
@@ -28,6 +29,7 @@ const MENU: Item[] = [
   { rotulo: 'Sobre', href: '/#sobre' },
   { rotulo: 'INSS', grupo: 'inss' },
   { rotulo: 'Servidor Público', grupo: 'servidor' },
+  { rotulo: 'Isenção de IR', href: '/areas/isencao-ir-doenca-grave' },
   { rotulo: 'Blog', href: '/artigos' },
   { rotulo: 'Na Mídia', href: '/na-midia' },
   { rotulo: 'Contato', href: '/#contato' },
@@ -58,6 +60,7 @@ const SECOES_HOME: [string, string][] = [
   ['inicio', 'Início'],
   ['areas', 'INSS'],
   ['servidor', 'Servidor Público'],
+  ['isencao-ir', 'Isenção de IR'],
   ['sobre', 'Sobre'],
   ['blog', 'Blog'],
   ['contato', 'Contato'],

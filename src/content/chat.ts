@@ -94,6 +94,12 @@ const POR_AREA: Record<string, string[]> = {
     'Professores readaptados merecem atenção especial em relação à aposentadoria.',
     'Readaptações em funções incompatíveis com as suas limitações podem ser questionadas.',
   ],
+  'isencao-ir-doenca-grave': [
+    'Aposentados e pensionistas com determinadas doenças graves podem ter direito à isenção do Imposto de Renda sobre o benefício.',
+    'Além de afastar os descontos futuros, pode haver restituição do imposto pago nos últimos cinco anos.',
+    'A remissão da doença, como no caso de quem já tratou um câncer, não afasta, por si só, o direito à isenção.',
+    'Visão monocular também está entre as hipóteses de isenção.',
+  ],
   'aposentadoria-do-servidor': [
     'Quem ingressou no serviço público até 2003 pode ter direito à integralidade e à paridade.',
     'O tempo trabalhado com carteira assinada pode ser averbado no regime próprio.',

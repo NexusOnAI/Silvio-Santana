@@ -4,7 +4,7 @@
 // Para trocar uma foto: substitua o original mantendo o nome e rode npm run imagens
 
 import sharp from 'sharp'
-import { mkdirSync, statSync } from 'node:fs'
+import { mkdirSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -12,8 +12,23 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 const origem = join(raiz, 'fotos-originais')
 const destino = join(raiz, 'public', 'images')
 mkdirSync(join(destino, 'cards'), { recursive: true })
+mkdirSync(join(destino, 'midia'), { recursive: true })
 
 const kb = (arquivo) => `${Math.round(statSync(arquivo).size / 1024)} KB`
+
+// Realce das fotos da galeria Na Mídia (muitas são prints de transmissão ao vivo, pequenas e com compressão):
+// fotos pequenas são ampliadas até a largura pedida, com um leve filtro contra ruído, mais contraste, cor e nitidez.
+async function realce(entrada, largura) {
+  const { width } = await sharp(entrada).metadata()
+  let imagem = sharp(entrada).rotate().resize({ width: largura, kernel: 'lanczos3' })
+  if (width < 1300) imagem = imagem.median(3)
+  // Fotos que já são grandes recebem nitidez mais suave na versão reduzida
+  const forte = width < largura * 1.2
+  return imagem
+    .linear(1.06, -7)
+    .modulate({ saturation: 1.06 })
+    .sharpen(forte ? { sigma: 1.1, m1: 0.6, m2: 2.2, x1: 2, y2: 12, y3: 20 } : { sigma: 0.7, m1: 0.4, m2: 1.2 })
+}
 
 // ---------- Fotos ----------
 const fotos = [
@@ -22,19 +37,26 @@ const fotos = [
   ['silvio-sobre.jpg', 'silvio-sobre.webp', 1400],
   ['silvio-cta.jpg', 'silvio-cta.webp', 1400],
   // Cards no tamanho original (1600 px), para ficarem nítidos em telas de alta densidade
-  ...['coluna', 'visao', 'audicao', 'mobilidade', 'acidente', 'mental', 'outra'].flatMap((n) => [
+  ...['coluna', 'visao', 'audicao', 'mobilidade', 'acidente', 'mental', 'outra', 'ir-casal', 'ir-cancer', 'ir-cardiopatia', 'ir-visao', 'ir-parkinson', 'ir-nefropatia', 'ir-alzheimer'].flatMap((n) => [
     [`cards/${n}.jpg`, `cards/${n}.webp`, 1600],
     [`cards/${n}.jpg`, `cards/${n}-800.webp`, 800],
   ]),
   // Fundo da estátua da Justiça (quadro do vídeo original, 2732 px): versão para celular/notebook e para telas grandes
   ['fundo-justica.jpg', 'fundo-justica-1600.webp', 1600],
   ['fundo-justica.jpg', 'fundo-justica-2560.webp', 2560],
+  // Galeria da página Na Mídia (fotos-originais/midia/): versão grande (ampliada) e de 800 px (grade)
+  ...readdirSync(join(origem, 'midia')).flatMap((arquivo) => {
+    const n = arquivo.replace(/\.\w+$/, '')
+    return [
+      [`midia/${arquivo}`, `midia/${n}.webp`, 1600, true],
+      [`midia/${arquivo}`, `midia/${n}-800.webp`, 800, true],
+    ]
+  }),
 ]
-for (const [entrada, saida, largura] of fotos) {
+for (const [entrada, saida, largura, realcar] of fotos) {
   const arquivo = join(destino, saida)
-  await sharp(join(origem, entrada))
-    .resize({ width: largura, withoutEnlargement: true, kernel: 'lanczos3' })
-    .sharpen({ sigma: 0.5 })
+  const imagem = realcar ? await realce(join(origem, entrada), largura) : sharp(join(origem, entrada)).resize({ width: largura, withoutEnlargement: true, kernel: 'lanczos3' }).sharpen({ sigma: 0.5 })
+  await imagem
     // Qualidade alta: diferença de compressão praticamente invisível
     .webp({ quality: 94, smartSubsample: true, effort: 6 })
     .toFile(arquivo)

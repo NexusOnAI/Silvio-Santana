@@ -18,6 +18,7 @@ const ICONES = `
   stairs star stethoscope support_agent swap_horiz sync_alt task_alt timeline travel_explore trending_up
   verified verified_user visibility volunteer_activism work work_history workspace_premium elderly send done_all
   radio tv podcasts newspaper mic play_circle directions_car construction sports_soccer back_hand front_hand do_not_disturb_on
+  receipt_long money_off currency_exchange oncology cardiology visibility_off neurology nephrology request_quote
 `.trim().split(/\s+/)
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
